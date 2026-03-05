@@ -1,0 +1,141 @@
+<?php
+/**
+ * Login Page View
+ * 
+ * This file displays the login form to the user.
+ * It also shows error or success messages stored in the session.
+ */
+
+// Start session to access session variables (for error/success messages)
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
+// Get any error or success messages from session
+// These are set by AuthController::processLogin()
+$error = $_SESSION['error'] ?? null;      // Error message if login failed
+$success = $_SESSION['success'] ?? null;  // Success message (e.g., after signup)
+
+// Clear the messages so they don't show again on refresh
+// This is called "flash messages" - they appear once then disappear
+unset($_SESSION['error']);
+unset($_SESSION['success']);
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Sign</title>
+    <!-- Load the login-specific CSS file -->
+    <link rel="stylesheet" href="public/css/login.css">
+    <!-- Load Inter font from Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Load Font Awesome icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="login-page">
+    <div class="login-card">
+        
+        <!-- Header Section: Logo and Title -->
+        <div class="login-header">
+            <div class="login-logo">
+                <i class="fas fa-fingerprint"></i>
+            </div>
+            <h1>Welcome Back</h1>
+            <p>Sign in to continue your journey</p>
+        </div>
+        
+        <!-- Social Login Buttons (Google, Facebook, Apple) -->
+        <!-- Note: These are currently just visual, not functional -->
+        <div class="social-buttons">
+            <button class="social-btn" type="button" title="Google">
+                <i class="fab fa-google"></i>
+            </button>
+            <button class="social-btn" type="button" title="Facebook">
+                <i class="fab fa-facebook-f"></i>
+            </button>
+            <button class="social-btn" type="button" title="Apple">
+                <i class="fab fa-apple"></i>
+            </button>
+        </div>
+        
+        <!-- Divider between social and email login -->
+        <div class="social-divider">
+            <span>or continue with email</span>
+        </div>
+        
+        <!-- ==================== ERROR/SUCCESS MESSAGES ==================== -->
+        <!-- Show error message if login failed -->
+        <?php if ($error): ?>
+            <div class="alert alert-error" style="background: #fee2e2; color: #dc2626; padding: 12px; border-radius: 8px; margin-bottom: 20px; font-size: 0.875rem;">
+                <i class="fas fa-exclamation-circle" style="margin-right: 8px;"></i>
+                <?php echo htmlspecialchars($error); ?>
+            </div>
+        <?php endif; ?>
+        
+        <!-- Show success message (e.g., after successful signup) -->
+        <?php if ($success): ?>
+            <div class="alert alert-success" style="background: #d1fae5; color: #059669; padding: 12px; border-radius: 8px; margin-bottom: 20px; font-size: 0.875rem;">
+                <i class="fas fa-check-circle" style="margin-right: 8px;"></i>
+                <?php echo htmlspecialchars($success); ?>
+            </div>
+        <?php endif; ?>
+        
+        <!-- ==================== LOGIN FORM ==================== -->
+        <!-- 
+            action="login-submit" - This URL is handled by Router.php
+            method="POST" - Form data is sent securely in the request body
+        -->
+        <form class="login-form" action="login-submit" method="POST">
+            
+            <!-- Email Input Field -->
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input 
+                    type="email" 
+                    id="email" 
+                    name="email" 
+                    placeholder="name@example.com" 
+                    required
+                    autocomplete="email"
+                >
+            </div>
+            
+            <!-- Password Input Field -->
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input 
+                    type="password" 
+                    id="password" 
+                    name="password" 
+                    placeholder="Enter your password" 
+                    required
+                    autocomplete="current-password"
+                >
+            </div>
+            
+            <!-- Remember Me Checkbox and Forgot Password Link -->
+            <div class="form-options">
+                <label class="checkbox-label">
+                    <input type="checkbox" name="remember" id="remember">
+                    <span>Remember me</span>
+                </label>
+                <a href="#" class="forgot-link">Forgot password?</a>
+            </div>
+            
+            <!-- Submit Button -->
+            <button type="submit" class="btn-login">
+                <i class="fas fa-sign-in-alt" style="margin-right: 8px;"></i>
+                Sign In
+            </button>
+        </form>
+        
+        <!-- Footer: Link to Signup Page -->
+        <div class="login-footer">
+            <p>Don't have an account? <a href="signup">Create one</a></p>
+        </div>
+    </div>
+</body>
+</html>
